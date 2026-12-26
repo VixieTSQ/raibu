@@ -1,0 +1,18 @@
+[package]
+name = "raibu-shared"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+thiserror = "1.0.56"
+rand = { version = "0.8.5", features = ['small_rng']}
+bytes = "1.5.0"
+proptest = "1.4.0"
+proptest-derive = "0.5.0"
+indoc = "2.0.6"
+base64 = "0.22.1"
+tracing = { version = "0.1.41", features = ["max_level_debug", "release_max_level_warn"] }
+
+[dev-dependencies]
+rstest = "0.21.0"

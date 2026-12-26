@@ -1,0 +1,9 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc ff72b5149a7351ca6dab7b4434e0ad2efc9b9399e1a00134c72841306da0dddb # shrinks to input = b""
+cc 3b30dd7c3abc0ffe0c9f4a70850e877b82a44416be8a56f0d6762ed09ad59a9b # shrinks to input = b"@\0\0"
+cc f12c7b01b6b62c5dc6a27602a040845d38411492ac5d099ef3f594b4ca73edd2 # shrinks to fmt = Type3, stream_id = 2, timestamp = 0, timestamp_delta = 0, type_id = Command(Amf0), message_id = 0, message_length = 0

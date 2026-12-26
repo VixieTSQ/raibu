@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+
+members = [ 
+    "raibu-node",
+    "raibu-shared",
+    "raibu-rtmp", 
+    "raibu-rtp",
+    "raibu-segmenter", 
+]
+
+[profile.release]
+codegen-units = 1
+lto = "fat"
+
+[profile.test.package.proptest]
+opt-level = 3
+
+[profile.test.package.rand_chacha]
+opt-level = 3

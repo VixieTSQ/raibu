@@ -1,0 +1,1 @@
+ignore-interior-mutability = ["bytes::Bytes", "raibu_rtmp::amf::String"]

@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+@plugin 'tailwind-scrollbar';
+
+@theme inline {
+	--font-sans:
+		'Cascadia Code', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+		'Segoe UI Symbol', 'Noto Color Emoji';
+	--font-jp: 'Noto Sans JP', var(--font-sans);
+
+	--spacing: 0.25rem;
+	--spacing-relative: 0.25em;
+}
+
+@theme {
+	--color-*: initial;
+
+	--color-transparent: #00000000;
+
+	--color-neutral-100: #ffffff;
+	--color-neutral-200: #fcf8f9;
+	--color-neutral-600: #24191d;
+	--color-neutral-700: #16080d;
+	--color-neutral-800: #080102;
+	--color-neutral-900: #000000;
+
+	--color-primary-300: #f495b5;
+	--color-primary-500: #af4b6c;
+
+	--color-secondary-400: #2d151d;
+	--color-secondary-300: #3e1f28;
+	--color-secondary-200: #582c39;
+
+	--color-happy-300: #cef8b9;
+	--color-happy-400: #b5f495;
+	--color-happy-500: #1d4807;
+
+	--color-pending-300: #faedb9;
+	--color-pending-400: #f8e494;
+	--color-pending-500: #604e06;
+
+	--breakpoint-xs: 24rem;
+
+	--text-0.5sm: 0.938rem;
+}
+
+@layer base {
+	*:focus-visible {
+		@apply outline-offset-4;
+	}
+
+	button {
+		@apply hover:cursor-pointer disabled:cursor-auto;
+	}
+
+	input[type='search']::-webkit-search-decoration,
+	input[type='search']::-webkit-search-cancel-button,
+	input[type='search']::-webkit-search-results-button,
+	input[type='search']::-webkit-search-results-decoration {
+		-webkit-appearance: none;
+	}
+
+	/* Hack so that the little floating stripe dev helper is clickable above dialogs */
+	iframe[title='Stripe developer tools frame'] {
+		pointer-events: auto;
+	}
+}
+
+@utility p-relative-* {
+	padding: calc(var(--spacing-relative) * --value(integer));
+}
+
+@utility px-relative-* {
+	padding-inline: calc(var(--spacing-relative) * --value(integer));
+}
+
+@utility py-relative-* {
+	padding-block: calc(var(--spacing-relative) * --value(integer));
+}
+
+@utility animation-duration-* {
+	animation-duration: --value(integer)ms;
+}
+
+@utility input {
+	@apply bg-secondary-300 rounded-sm p-3 text-sm outline-1 outline-offset-0 outline-neutral-200 not-focus-within:not-focus:outline-0 focus-within:outline focus:outline;
+}
+
+@utility gutter-stable {
+	scrollbar-gutter: stable;
+}
+
+@utility link {
+	@apply hover:text-primary-500 focus-visible:text-primary-500 text-neutral-200 no-underline outline-0 transition-colors duration-150 ease-out;
+}
+
+@utility button {
+	@apply border-primary-300 bg-primary-300 px-relative-4 py-relative-2 hover:text-primary-300 focus-visible:text-primary-300 disabled:border-primary-500 disabled:bg-primary-500 inline-block min-w-24 rounded border text-center whitespace-nowrap text-neutral-700 outline-0 transition-all duration-200 ease-in-out select-none hover:bg-neutral-700 focus-visible:bg-neutral-700 active:scale-97 disabled:hover:text-neutral-700 disabled:active:scale-100;
+}
+
+@utility button-invert {
+	@apply text-primary-300 hover:bg-primary-300 focus-visible:bg-primary-300 bg-neutral-700 hover:text-neutral-700 focus-visible:text-neutral-700 disabled:border-neutral-800 disabled:bg-neutral-800 disabled:text-neutral-100/50 disabled:hover:text-neutral-100/50;
+}
+
+@utility flex-center {
+	@apply flex items-center justify-center;
+}
+
+@utility animate-fade-in {
+	--quint-out-easing: cubic-bezier(0.22, 1, 0.36, 1);
+	@apply animate-[fade-in_200ms_var(--quint-out-easing)_forwards] opacity-0;
+}
+
+@keyframes fade-in {
+	100% {
+		opacity: 1;
+	}
+}

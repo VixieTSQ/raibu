@@ -1,0 +1,20 @@
+[package]
+name = "raibu-rtmp"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+raibu-shared = { path = "../raibu-shared" }
+thiserror = "1.0.56"
+rand = { version = "0.8.5", features = ['small_rng']}
+bytes = "1.5.0"
+tokio = { version = "1.38.0", features = ["full"] }
+tracing = { version = "0.1.41", features = ["max_level_debug", "release_max_level_warn"] }
+velcro = "0.5.4"
+proptest = "1.4.0"
+proptest-derive = "0.5.0"
+async-speed-limit = { version = "0.4.1", features = [ "tokio" ] }
+
+[dev-dependencies]
+rstest = "0.21.0"
